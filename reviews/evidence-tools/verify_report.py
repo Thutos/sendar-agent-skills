@@ -1,10 +1,10 @@
-"""Offline review report integrity verifier 0.1.7; NOT host attestation."""
+"""Offline review report integrity verifier 0.1.8; NOT host attestation."""
 import argparse, hashlib, json, stat, zipfile
 from pathlib import Path
 FILES = ('package.json', '.replit', 'recipes.mjs', 'verify.mjs', 'review.mjs', 'README.txt', 'REVIEW.md')
 SKILL_FILES = ('.agents/skills/sendar-email-review/SKILL.md', '.agents/skills/sendar-email-review/scripts/recipes.mjs', '.agents/skills/sendar-email-review/scripts/verify.mjs')
 INVENTORIES = {'0.1.3': FILES, '0.1.4': FILES + SKILL_FILES, '0.1.5': FILES + SKILL_FILES, '0.1.6': FILES + SKILL_FILES, '0.1.7': FILES + SKILL_FILES + ('preview.mjs', 'preview.test.mjs')}
-def verify(archive, report):
+def _verify(archive, report):
     errors = []
     if not isinstance(report, dict):
         return dict(integrity='fail', errors=['report must be a JSON object'], host_execution_proven=False)
@@ -51,10 +51,34 @@ def verify(archive, report):
             errors.append('mock-only CLI regression evidence absent')
         if package['version'] in ('0.1.6', '0.1.7') and (not isinstance(output, str) or 'PASS: seven non-boolean live flags rejected before transport;' not in output):
             errors.append('explicit boolean regression evidence absent')
-    return dict(verifier_version='0.1.7', integrity='fail' if errors else 'pass', errors=errors,
-                package_version=package['version'], archive_sha256=hashlib.sha256(Path(archive).read_bytes()).hexdigest(),
+    return dict(verifier_version='0.1.8', integrity='fail' if errors else 'pass', errors=errors,
+                package_version=package['version'], archive_sha256=_archive_hash(archive),
                 host_execution_proven=False,
                 scope='Integrity only. Independently inspect dated Replit console capture, project URL and run provenance. Matching reports can be local or forged; not host attestation, submission, approval or listing.')
+def _archive_hash(archive):
+    if hasattr(archive, 'read'):
+        position = archive.tell()
+        try:
+            archive.seek(0)
+            digest = hashlib.sha256()
+            while True:
+                chunk = archive.read(65536)
+                if not chunk:
+                    break
+                digest.update(chunk)
+            return digest.hexdigest()
+        finally:
+            archive.seek(position)
+    return hashlib.sha256(Path(archive).read_bytes()).hexdigest()
+
+def verify(archive, report):
+    """Return a closed failure for unreadable inputs, including imported use."""
+    try:
+        return _verify(archive, report)
+    except (OSError, ValueError, KeyError, RuntimeError, NotImplementedError, zipfile.BadZipFile) as exc:
+        return dict(verifier_version='0.1.8', integrity='fail',
+                    errors=[type(exc).__name__], host_execution_proven=False)
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('archive'); p.add_argument('report'); args = p.parse_args()

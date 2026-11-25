@@ -32,4 +32,23 @@ class IntegrityTests(unittest.TestCase):
                 self.assertIn('unsafe or oversized archive entry', result['errors'])
                 self.assertFalse(result['host_execution_proven'])
 
+    def test_valid_filelike_archive(self):
+        import hashlib
+        data = ARCHIVE.read_bytes()
+        result = verify(io.BytesIO(data), REPORT)
+        self.assertEqual(result['integrity'], 'pass')
+        self.assertEqual(result['archive_sha256'], hashlib.sha256(data).hexdigest())
+        self.assertFalse(result['host_execution_proven'])
+
+    def test_unreadable_archive_returns_closed_failure(self):
+        for data in (b'not a zip', ARCHIVE.read_bytes()[:100]):
+            result = verify(io.BytesIO(data), REPORT)
+            self.assertEqual(result['integrity'], 'fail')
+            self.assertFalse(result['host_execution_proven'])
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as z:
+            z.writestr('package.json', '{invalid json')
+        buf.seek(0)
+        self.assertEqual(verify(buf, REPORT)['integrity'], 'fail')
+
 if __name__ == '__main__': unittest.main()

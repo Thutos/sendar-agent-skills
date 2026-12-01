@@ -1,0 +1,16 @@
+name: Codex frozen review candidate
+on:
+  push:
+    branches: [codex-review-1.1.3-preview.1]
+  pull_request:
+    paths: ['reviews/codex-1.1.3-preview.1/**', '.github/workflows/codex-review.yml']
+permissions:
+  contents: read
+jobs:
+  frozen-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 reviews/codex-1.1.3-preview.1/verify.py

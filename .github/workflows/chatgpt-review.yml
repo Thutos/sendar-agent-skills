@@ -1,0 +1,20 @@
+name: Frozen ChatGPT review candidate
+on:
+  push:
+    paths: ['reviews/chatgpt-*/**', '.github/workflows/chatgpt-review.yml']
+  pull_request:
+    paths: ['reviews/chatgpt-*/**', '.github/workflows/chatgpt-review.yml']
+permissions:
+  contents: read
+jobs:
+  offline-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python reviews/chatgpt-1.1.2-preview.1/verify.py
+      - run: python -m unittest discover -s reviews/chatgpt-1.1.2-preview.1 -v
+      - run: python reviews/chatgpt-1.1.3-preview.1/verify.py
+      - run: python -m unittest discover -s reviews/chatgpt-1.1.3-preview.1 -v

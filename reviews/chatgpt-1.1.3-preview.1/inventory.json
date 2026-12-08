@@ -1,0 +1,17 @@
+{
+  "version": "1.1.3-preview.1",
+  "archive": "sendar-chatgpt-review-1.1.3-preview.1.zip",
+  "archive_sha256": "887fd512882d9d4cef7fb29bd4e38a181174204a044cd7910a6ee8934f373604",
+  "files": {
+    "LICENSE": "2e86f17bcbb4edd44b98476995f18fee80b5c9e4b7a9d7afdcab3311c5ad1094",
+    "README.md": "ce60a421cb45bd8efff663ab4ffc50306bf190295c0b4d289424165b4a44028f",
+    "assets/icon.png": "25ad8963abaea73a0d3b61c0dc7e24d25dfdffc0e093ba6e2675fd18a18731e5",
+    "mcp.json": "93e71aa6a0aef9bdc8518f32c86720aa3b9f41cf63eb68b00de3e2935947f960",
+    "plugin.json": "b7f60b8e660cc0a06d4d9bedff9c4a2136f62d48f3ce72a16cfb846c64792ef9",
+    "skills/sendar-delivery/SKILL.md": "3ba3520384b90d39c4e7eb8132eb4150432d9c25da99f71d0cb6968a6b95da53",
+    "skills/sendar-integrate/SKILL.md": "4831bb51211ac36d89f491ba869de6f2f8fb7be0ac06f97b9ac0450bc33f19aa",
+    "skills/sendar-integrate/references/http.md": "9d3438ed127cf2d5291f36c4af15908ba8f1640850f8461bd217ef1426f3f9b7",
+    "skills/sendar-migrate/SKILL.md": "f92e0680b6a01bc7cbd2965e08e6c2a27599de53f6dd356a6493beedb0da99f2",
+    "skills/sendar-setup/SKILL.md": "df416cb94b3ea56e64a3b5ca98f6b9e237a3832b7e58892f47b27510c610278f"
+  }
+}

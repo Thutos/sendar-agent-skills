@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sendar": {
+      "type": "streamable-http",
+      "url": "https://sendar.app/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://sendar.app/api/mcp",
+            "baseScopes": [
+              "email:read"
+            ],
+            "defaultScopes": [
+              "email:send",
+              "domains:read",
+              "domains:write"
+            ],
+            "authorizationUrl": "https://sendar.app/api/agent-oauth/authorize",
+            "tokenUrl": "https://sendar.app/api/agent-oauth/token",
+            "registrationUrl": "https://sendar.app/api/agent-oauth/register"
+          }
+        }
+      }
+    }
+  }
+}

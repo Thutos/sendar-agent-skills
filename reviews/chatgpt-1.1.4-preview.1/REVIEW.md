@@ -9,3 +9,6 @@ This resolves the offline declared-schema conflict without stripping required au
 Official intake remains the existing Sendar draft asdk_app_6abcbdf396348191a05fd8f2753a4afb at https://platform.openai.com/plugins . No new listing or maintainer issue is needed: upstream already resolved the schema contract. Existing owner verification, authorized synthetic host acceptance, secure reviewer access and actual walkthrough prerequisites remain. No new grants, terms, costs or customer sends.
 
 Run verify.py, unittest discovery and schema-audit/check.py with jsonschema==4.25.1. Local checks establish structural validity and unchanged payload only, not host/portal approval. ChatGPT and Codex host evidence must remain separate.
+
+## Publication propagation blocker
+On 16 December the canonical 1.1.0 plugin and MCP schema URLs both returned HTTP 404, despite the official v1.1.0 Git tag. The frozen schemas match the tagged source exactly and local validation uses those snapshots. Do not treat a published source tag as a deployed schema URL or OpenAI parser support. Recheck site deployment and actual portal support before selecting this candidate for intake; preserve 1.1.3-preview.1. No maintainer chase needed during same-day propagation.

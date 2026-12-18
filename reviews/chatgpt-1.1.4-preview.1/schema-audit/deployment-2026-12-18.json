@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-18T07:05:22.093534+00:00",
+  "results": [
+    {
+      "url": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+      "http_status": 200,
+      "bytes": 2400,
+      "sha256": "58edf739f599ba05c7faa4d62eca1895131d12bbf95b22ada92d76a0d70968e3",
+      "byte_equal_tag_snapshot": true
+    },
+    {
+      "url": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+      "http_status": 200,
+      "bytes": 4197,
+      "sha256": "e6df2f35a1869744fd86d48ade283d876071350ea9db940ea2c62433b7581784",
+      "byte_equal_tag_snapshot": true
+    }
+  ]
+}

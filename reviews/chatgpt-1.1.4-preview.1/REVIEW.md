@@ -10,5 +10,7 @@ Official intake remains the existing Sendar draft asdk_app_6abcbdf396348191a05fd
 
 Run verify.py, unittest discovery and schema-audit/check.py with jsonschema==4.25.1. Local checks establish structural validity and unchanged payload only, not host/portal approval. ChatGPT and Codex host evidence must remain separate.
 
-## Publication propagation blocker
-On 16 December the canonical 1.1.0 plugin and MCP schema URLs both returned HTTP 404, despite the official v1.1.0 Git tag. The frozen schemas match the tagged source exactly and local validation uses those snapshots. Do not treat a published source tag as a deployed schema URL or OpenAI parser support. Recheck site deployment and actual portal support before selecting this candidate for intake; preserve 1.1.3-preview.1. No maintainer chase needed during same-day propagation.
+## Canonical schema deployment verified — 18 December 2026
+Both canonical 1.1.0 schema URLs returned HTTP 200 and byte-match the frozen v1.1.0 snapshots. See schema-audit/deployment-2026-12-18.json for dated URL, byte size and SHA-256 evidence. The earlier deployment blocker is resolved. Offline validation passes without removing OAuth extensions.
+
+This is specification-site deployment evidence, NOT OpenAI parser/portal acceptance, host testing, review approval or public listing. Existing ownership verification, authorized synthetic host context, secure reviewer access and walkthrough prerequisites remain. Preserve prior candidates and use the existing OpenAI draft only. The separate Codex compatibility candidate uses .codex-plugin and HTTP config; do not apply portable-schema changes to it blindly.

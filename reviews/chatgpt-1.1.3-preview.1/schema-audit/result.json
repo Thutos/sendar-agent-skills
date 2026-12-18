@@ -1,0 +1,32 @@
+{
+  "check": "declared_portable_schemas",
+  "checked_on": "2026-12-15",
+  "results": {
+    "plugin": {
+      "schema_url": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "schema_sha256": "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883",
+      "candidate_sha256": "b7f60b8e660cc0a06d4d9bedff9c4a2136f62d48f3ce72a16cfb846c64792ef9",
+      "valid": true,
+      "errors": []
+    },
+    "mcp": {
+      "schema_url": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+      "schema_sha256": "6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb",
+      "candidate_sha256": "93e71aa6a0aef9bdc8518f32c86720aa3b9f41cf63eb68b00de3e2935947f960",
+      "valid": false,
+      "errors": [
+        {
+          "path": [
+            "mcpServers",
+            "sendar"
+          ],
+          "message": "{'type': 'streamable-http', 'url': 'https://sendar.app/api/mcp', 'extensions': {'com.openai': {'auth': {'type': 'oauth', 'client': {'mode': 'dcr'}, 'resource': 'https://sendar.app/api/mcp', 'baseScopes': ['email:read'], 'defaultScopes': ['email:send', 'domains:read', 'domains:write'], 'authorizationUrl': 'https://sendar.app/api/agent-oauth/authorize', 'tokenUrl': 'https://sendar.app/api/agent-oauth/token', 'registrationUrl': 'https://sendar.app/api/agent-oauth/register'}}}} is not valid under any of the given schemas"
+        }
+      ]
+    }
+  },
+  "portable_schema_pass": false,
+  "host_test": null,
+  "official_submission": false,
+  "scope": "Offline schema validation only. Keep required OpenAI auth metadata. Neither portal compatibility nor host acceptance inferred."
+}

@@ -1,0 +1,24 @@
+{
+  "check": "declared_portable_schemas",
+  "checked_on": "2026-12-16",
+  "results": {
+    "plugin": {
+      "schema_url": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+      "schema_sha256": "58edf739f599ba05c7faa4d62eca1895131d12bbf95b22ada92d76a0d70968e3",
+      "candidate_sha256": "e08703f3f5b71e80982cf62ce41013c233443227ad18d523175eef2927380d66",
+      "valid": true,
+      "errors": []
+    },
+    "mcp": {
+      "schema_url": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+      "schema_sha256": "e6df2f35a1869744fd86d48ade283d876071350ea9db940ea2c62433b7581784",
+      "candidate_sha256": "328b6692c36b6d0f23a751e65a737beafc74a3b1c288451f9cbcee80cf96b67e",
+      "valid": true,
+      "errors": []
+    }
+  },
+  "portable_schema_pass": true,
+  "host_test": null,
+  "official_submission": false,
+  "scope": "Offline schema validation only. Keep required OpenAI auth metadata. Neither portal compatibility nor host acceptance inferred."
+}

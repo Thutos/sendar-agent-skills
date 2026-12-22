@@ -21,3 +21,25 @@ Primary references checked 2026-12-01:
 - https://developers.openai.com/plugins/deploy/submission
 
 No platform affiliation or endorsement implied.
+
+## Current-host parser matrix — 22 December 2026
+
+See [host-parser-2026-12-22.json](host-parser-2026-12-22.json). In isolated Codex CLI
+0.171.0-alpha.13.2 on macOS arm64, this unchanged compatibility ZIP installs and
+all ten installed files match the archive. The app-server discovers all four enabled
+skills, the setup onboarding skill and the `sendar` MCP declaration. No remote
+startup/status request, OAuth, model turn, tool invocation or send was performed.
+
+The separately frozen ChatGPT portable 1.1.4-preview.2 ZIP was rejected by this
+Codex CLI local plugin installer: `missing or invalid plugin.json`. Marketplace
+registration succeeded, making it a useful same-host negative control. This result
+does **not** test or establish failure in the ChatGPT upload portal. Current primary
+package documentation describes portable root manifests and the compatibility fallback;
+observed CLI behavior remains version-specific. Do not replace either frozen candidate
+or add speculative fields to make one host's validation stand in for another's.
+
+Use compatibility 1.1.3-preview.1 for this CLI's next authorized synthetic acceptance.
+Use ChatGPT's separately tracked 1.1.4-preview.2 only after the existing portal/identity
+and host gates resolve. Public artifact review is not an official platform submission.
+Primary requirements rechecked: [package guide](https://developers.openai.com/plugins/build/plugins),
+[submission guide](https://developers.openai.com/plugins/deploy/submission).

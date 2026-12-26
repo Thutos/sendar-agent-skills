@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-26T07:05:30.510769+00:00",
+  "kind": "actual_isolated_Codex_CLI_installation_and_discovery_only",
+  "cli_user_agent": "sendar_integration_review/0.171.0-alpha.13.2 (Mac OS 26.3.1; arm64) unknown (sendar_integration_review; 0.1.0)",
+  "artifact_version": "1.1.4-preview.1",
+  "archive_sha256": "1e2d4070aa7665d282e2d5716cd6a900012f96fafea401013291e0f86d66c94e",
+  "result": "PASS",
+  "installed_files_byte_verified": 10,
+  "enabled_skills": [
+    "sendar:sendar-delivery",
+    "sendar:sendar-integrate",
+    "sendar:sendar-migrate",
+    "sendar:sendar-setup"
+  ],
+  "onboarding_skill": "sendar:sendar-setup",
+  "declared_mcp_servers": [
+    "sendar"
+  ],
+  "oauth_metadata": "Required public OAuth/DCR fields present in frozen archive; host install/discovery remains compatible. Metadata import by official portal untested.",
+  "limitations": "No thread/start or turn/start, model call, MCP network startup/tool call, OAuth login or grant, reviewer-case execution, email send, official submission, approval or listing. Not full host acceptance.",
+  "real_email_sends": 0,
+  "official_submission": false,
+  "full_host_acceptance": false
+}

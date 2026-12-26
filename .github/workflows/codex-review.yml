@@ -3,7 +3,7 @@ on:
   push:
     branches: [codex-review-1.1.3-preview.1]
   pull_request:
-    paths: ['reviews/codex-1.1.3-preview.1/**', '.github/workflows/codex-review.yml']
+    paths: ['reviews/codex-1.1.3-preview.1/**', 'reviews/codex-1.1.4-preview.1/**', '.github/workflows/codex-review.yml']
 permissions:
   contents: read
 jobs:
@@ -14,3 +14,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 reviews/codex-1.1.3-preview.1/verify.py
+      - run: python3 reviews/codex-1.1.4-preview.1/verify.py
+      - run: python3 -m unittest discover -s reviews/codex-1.1.4-preview.1 -v

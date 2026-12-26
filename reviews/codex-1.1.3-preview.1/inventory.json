@@ -1,0 +1,16 @@
+{
+  "version": "1.1.3-preview.1",
+  "archive_sha256": "9ec8b522eaa6417b0b9d6247ffd4f2f5eb154b5bd4ddc1d3a992c5f4c7aca85c",
+  "files": {
+    "LICENSE": "2e86f17bcbb4edd44b98476995f18fee80b5c9e4b7a9d7afdcab3311c5ad1094",
+    ".mcp.json": "dc52a97695cf5715bd37e7e7291fa3be0403bc991a58499d40f9b44a60517b3b",
+    "README.md": "7cce0cfeaab31261e14078356a07d6ea45687d3e51f48bca72fda0ea21fa3d53",
+    "skills/sendar-setup/SKILL.md": "df416cb94b3ea56e64a3b5ca98f6b9e237a3832b7e58892f47b27510c610278f",
+    "skills/sendar-delivery/SKILL.md": "3ba3520384b90d39c4e7eb8132eb4150432d9c25da99f71d0cb6968a6b95da53",
+    "skills/sendar-integrate/SKILL.md": "4831bb51211ac36d89f491ba869de6f2f8fb7be0ac06f97b9ac0450bc33f19aa",
+    "skills/sendar-integrate/references/http.md": "9d3438ed127cf2d5291f36c4af15908ba8f1640850f8461bd217ef1426f3f9b7",
+    "skills/sendar-migrate/SKILL.md": "f92e0680b6a01bc7cbd2965e08e6c2a27599de53f6dd356a6493beedb0da99f2",
+    "assets/icon.png": "25ad8963abaea73a0d3b61c0dc7e24d25dfdffc0e093ba6e2675fd18a18731e5",
+    ".codex-plugin/plugin.json": "63afa3a1f0d87053e5f1ce072d052b5d5df8b4246a4a25d74019e2410a6a0cb5"
+  }
+}
